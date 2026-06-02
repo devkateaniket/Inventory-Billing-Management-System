@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; font-size: 13px; color: #333; padding: 40px; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+    .shop-name { font-size: 26px; font-weight: bold; color: #1a1a2e; }
+    .shop-sub { font-size: 12px; color: #666; margin-top: 4px; }
+    .invoice-info { text-align: right; }
+    .invoice-info h2 { font-size: 20px; color: #1a1a2e; }
+    .invoice-info p { font-size: 12px; color: #555; }
+
+    /* Divider */
+    hr { border: none; border-top: 2px solid #1a1a2e; margin: 20px 0; }
+
+    /* Customer & payment info */
+    .meta { display: flex; justify-content: space-between; margin-bottom: 24px; }
+    .meta div { width: 48%; }
+    .meta h6 { font-size: 11px; text-transform: uppercase;
+                color: #888; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .meta p { font-size: 13px; margin-bottom: 2px; }
+
+    /* Items table */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    thead { background-color: #1a1a2e; color: white; }
+    thead th { padding: 10px 12px; text-align: left; font-size: 12px; }
+    tbody tr:nth-child(even) { background-color: #f9f9f9; }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid #eee; }
+
+    /* Totals */
+    .totals { width: 280px; margin-left: auto; }
+    .totals table { margin-bottom: 0; }
+    .totals td { padding: 6px 12px; font-size: 13px; }
+    .totals .grand-total { background: #1a1a2e; color: white;
+                            font-weight: bold; font-size: 15px; }
+
+    /* Footer */
+    .footer { margin-top: 40px; text-align: center;
+              font-size: 11px; color: #aaa; }
+    .badge-paid { background: #28a745; color: white;
+                  padding: 3px 10px; border-radius: 12px; font-size: 11px; }
+    .badge-unpaid { background: #dc3545; color: white;
+                    padding: 3px 10px; border-radius: 12px; font-size: 11px; }
+    .badge-partial { background: #ffc107; color: #333;
+                     padding: 3px 10px; border-radius: 12px; font-size: 11px; }
+  </style>
+</head>
+<body>
+
+  <!-- Shop Header -->
+  <div class="header">
+    <div>
+      <div class="shop-name">🏪 Shop Manager</div>
+      <div class="shop-sub">Your Shop Address, City — Phone: 98XXXXXXXX</div>
+      <div class="shop-sub">GSTIN: XXXXXXXXXXXX</div>
+    </div>
+    <div class="invoice-info">
+      <h2>INVOICE</h2>
+      <p><strong>{{ invoice.invoice_number }}</strong></p>
+      <p>Date: {{ invoice.created_at|date:"d M Y" }}</p>
+      <p>Time: {{ invoice.created_at|date:"h:i A" }}</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Customer & Payment Info -->
+  <div class="meta">
+    <div>
+      <h6>Bill To</h6>
+      <p><strong>{{ invoice.customer.name|default:"Walk-in Customer" }}</strong></p>
+      {% if invoice.customer.phone %}
+        <p>📞 {{ invoice.customer.phone }}</p>
+      {% endif %}
+      {% if invoice.customer.address %}
+        <p>{{ invoice.customer.address }}</p>
+      {% endif %}
+    </div>
+    <div>
+      <h6>Payment Info</h6>
+      <p>Method: <strong>{{ invoice.get_payment_method_display }}</strong></p>
+      <p>Status:
+        <span class="badge-{{ invoice.payment_status|lower }}">
+          {{ invoice.get_payment_status_display }}
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Items Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Unit Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.unit_price }}</td>
+        <td>₹{{ item.total_price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Totals -->
+  <div class="totals">
+    <table>
+      <tr>
+        <td>Subtotal</td>
+        <td align="right">₹{{ invoice.subtotal }}</td>
+      </tr>
+      <tr>
+        <td>GST ({{ invoice.gst_rate }}%)</td>
+        <td align="right">₹{{ invoice.gst_amount }}</td>
+      </tr>
+      <tr class="grand-total">
+        <td>TOTAL</td>
+        <td align="right">₹{{ invoice.total_amount }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Thank you for shopping with us! 🙏</p>
+    <p>This is a computer-generated invoice and does not require a signature.</p>
+  </div>
+
+</body>
+</html>

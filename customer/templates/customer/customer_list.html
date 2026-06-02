@@ -1,0 +1,82 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>👤 Customers</h4>
+  <a href="{% url 'customer_add' %}" class="btn btn-success">
+    + Naya Customer
+  </a>
+</div>
+
+<!-- Search box -->
+<form method="get" class="mb-3">
+  <div class="input-group">
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      class="form-control"
+      placeholder="Naam se search karo..."
+    >
+    <button class="btn btn-outline-secondary" type="submit">
+      🔍 Search
+    </button>
+  </div>
+</form>
+
+<!-- Customers Table -->
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Naam</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th>Joined</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in customers %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>
+        <a href="{% url 'customer_detail' c.pk %}"
+           class="text-decoration-none fw-semibold">
+          {{ c.name }}
+        </a>
+      </td>
+      <td>📞 {{ c.phone }}</td>
+      <td>{{ c.email|default:"—" }}</td>
+      <td>{{ c.created_at|date:"d M Y" }}</td>
+      <td>
+        <a href="{% url 'customer_detail' c.pk %}"
+           class="btn btn-sm btn-info">
+          🧾 History
+        </a>
+        <a href="{% url 'customer_edit' c.pk %}"
+           class="btn btn-sm btn-primary">
+          ✏️ Edit
+        </a>
+        <a href="{% url 'customer_delete' c.pk %}"
+           class="btn btn-sm btn-danger">
+          🗑️ Delete
+        </a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="text-center text-muted py-4">
+        Koi customer nahi mila 😕
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Total count -->
+<p class="text-muted small">
+  Total {{ customers|length }} customer(s) mile
+</p>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Invoice: {{ invoice.invoice_number }}</h4>
+  <div>
+    <a href="{% url 'invoice_pdf' invoice.pk %}"
+       class="btn btn-danger me-2">
+      ⬇ Download PDF
+    </a>
+    <a href="{% url 'invoice_list' %}"
+       class="btn btn-secondary">← Back</a>
+  </div>
+</div>
+<div class="d-flex justify-content-between">
+  <h4>Invoice: {{ invoice.invoice_number }}</h4>
+  <a href="{% url 'invoice_list' %}" class="btn btn-secondary">← Back</a>
+</div>
+
+<div class="row mt-3">
+  <div class="col-md-6">
+    <p><strong>Customer:</strong> {{ invoice.customer.name|default:"Walk-in Customer" }}</p>
+    <p><strong>Date:</strong> {{ invoice.created_at|date:"d M Y, h:i A" }}</p>
+    <p><strong>Payment:</strong> {{ invoice.get_payment_method_display }}</p>
+  </div>
+  <div class="col-md-6 text-end">
+    <span class="badge fs-6 {% if invoice.payment_status == 'PAID' %}bg-success
+      {% elif invoice.payment_status == 'UNPAID' %}bg-danger
+      {% else %}bg-warning{% endif %}">
+      {{ invoice.get_payment_status_display }}
+    </span>
+  </div>
+</div>
+
+<table class="table table-bordered mt-3">
+  <thead class="table-dark">
+    <tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.product.name }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>₹{{ item.unit_price }}</td>
+      <td>₹{{ item.total_price }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><td colspan="3" class="text-end"><strong>Subtotal</strong></td><td>₹{{ invoice.subtotal }}</td></tr>
+    <tr><td colspan="3" class="text-end"><strong>GST ({{ invoice.gst_rate }}%)</strong></td><td>₹{{ invoice.gst_amount }}</td></tr>
+    <tr class="table-success"><td colspan="3" class="text-end"><strong>Total</strong></td><td><strong>₹{{ invoice.total_amount }}</strong></td></tr>
+  </tfoot>
+</table>
+{% endblock %}

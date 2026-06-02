@@ -1,0 +1,123 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+
+<!-- Customer Info Card -->
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start">
+
+      <!-- Left: Customer details -->
+      <div>
+        <h4 class="mb-2">👤 {{ customer.name }}</h4>
+        <p class="mb-1 text-muted">📞 {{ customer.phone }}</p>
+        {% if customer.email %}
+          <p class="mb-1 text-muted">✉️ {{ customer.email }}</p>
+        {% endif %}
+        {% if customer.address %}
+          <p class="mb-1 text-muted">📍 {{ customer.address }}</p>
+        {% endif %}
+        <p class="mb-0 text-muted small">
+          🗓️ Joined: {{ customer.created_at|date:"d M Y" }}
+        </p>
+      </div>
+
+      <!-- Right: Stats -->
+      <div class="text-end">
+        <div class="row g-3">
+
+          <div class="col-auto">
+            <div class="card bg-success text-white text-center px-3 py-2">
+              <div class="small">Total Spent</div>
+              <div class="fs-5 fw-bold">₹{{ total_spent }}</div>
+            </div>
+          </div>
+
+          <div class="col-auto">
+            <div class="card bg-primary text-white text-center px-3 py-2">
+              <div class="small">Total Orders</div>
+              <div class="fs-5 fw-bold">{{ total_orders }}</div>
+            </div>
+          </div>
+
+          <div class="col-auto">
+            <div class="card bg-warning text-dark text-center px-3 py-2">
+              <div class="small">Unpaid</div>
+              <div class="fs-5 fw-bold">{{ unpaid_count }}</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Action buttons -->
+<div class="d-flex gap-2 mb-4">
+  <a href="{% url 'customer_edit' customer.pk %}"
+     class="btn btn-primary">
+    ✏️ Edit Karo
+  </a>
+  <a href="{% url 'customer_delete' customer.pk %}"
+     class="btn btn-danger">
+    🗑️ Delete Karo
+  </a>
+  <a href="{% url 'customer_list' %}"
+     class="btn btn-secondary">
+    ← Wapas Jao
+  </a>
+</div>
+
+<!-- Purchase History -->
+<h5 class="mb-3">🧾 Purchase History</h5>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Invoice No</th>
+      <th>Total</th>
+      <th>Payment</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for inv in invoices %}
+    <tr>
+      <td>
+        <a href="{% url 'invoice_detail' inv.pk %}"
+           class="text-decoration-none">
+          {{ inv.invoice_number }}
+        </a>
+      </td>
+      <td>₹{{ inv.total_amount }}</td>
+      <td>{{ inv.get_payment_method_display }}</td>
+      <td>
+        <span class="badge
+          {% if inv.payment_status == 'PAID' %}bg-success
+          {% elif inv.payment_status == 'UNPAID' %}bg-danger
+          {% else %}bg-warning text-dark{% endif %}">
+          {{ inv.get_payment_status_display }}
+        </span>
+      </td>
+      <td>{{ inv.created_at|date:"d M Y" }}</td>
+      <td>
+        <a href="{% url 'invoice_detail' inv.pk %}"
+           class="btn btn-sm btn-info">
+          View
+        </a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="text-center text-muted py-4">
+        Abhi tak koi purchase nahi ki 🛒
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

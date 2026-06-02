@@ -1,0 +1,86 @@
+# Python
+*.py[cod]
+__pycache__/
+*.so
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Distribution / packaging
+build/
+dist/
+pip-wheel-metadata/
+
+# Django
+*.log
+*.pot
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+coverage/
+
+# Misc
+*.coverage
+.coverage.*
+
+# Node
+node_modules/
+
+# Secrets
+secrets.json
+
+# VS Code settings
+.settings/
+
+# Ignore pip env files
+pip-log.txt
+
+# Ignore compiled C extensions
+*.so
+
+# API keys and credentials
+api_key*
+*api_key*
+apikey*
+api-keys.txt
+api_keys.txt
+api-keys.json
+credentials.json
+credentials.yml
+credentials.yaml
+secrets.json
+*.pem
+*.key
+*.p12
+*.jks
+keys/
+certs/
+*.crt

@@ -1,0 +1,38 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+
+<div class="card border-danger shadow-sm"
+     style="max-width: 500px">
+  <div class="card-body p-4">
+
+    <h5 class="text-danger mb-3">
+      ⚠️ Customer Delete Karna Chahte Ho?
+    </h5>
+
+    <p class="mb-1">
+      <strong>Naam:</strong> {{ customer.name }}
+    </p>
+    <p class="mb-3">
+      <strong>Phone:</strong> {{ customer.phone }}
+    </p>
+
+    <div class="alert alert-warning small">
+      ⚠️ Yeh action undo nahi ho sakta!
+      Customer ki saari history bhi delete ho jaayegi.
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">
+        🗑️ Haan, Delete Karo
+      </button>
+      <a href="{% url 'customer_list' %}"
+         class="btn btn-secondary ms-2">
+        ✕ Nahi, Wapas Jao
+      </a>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

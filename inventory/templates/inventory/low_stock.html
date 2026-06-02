@@ -1,0 +1,20 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h4>Low Stock Alerts</h4>
+{% if products %}
+<table class="table table-bordered table-warning">
+  <thead><tr><th>Product</th><th>Current Stock</th><th>Threshold</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.stock_quantity }}</td>
+      <td>{{ p.low_stock_threshold }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <div class="alert alert-success">All products are well stocked!</div>
+{% endif %}
+{% endblock %}

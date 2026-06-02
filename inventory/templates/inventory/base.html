@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DukanBook</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+
+  <!-- Brand -->
+  <a class="navbar-brand fw-bold" href="/">🏪 DukanBook</a>
+
+  <!-- Mobile toggle button -->
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- All nav links -->
+  <div class="collapse navbar-collapse" id="navbarNav">
+
+    <!-- Left side links -->
+    <ul class="navbar-nav me-auto gap-1">
+
+      <li class="nav-item">
+        <a class="nav-link" href="/">
+          📊 Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/inventory/">
+          📦 Inventory
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/inventory/low-stock/">
+          ⚠️ Low Stock
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/billing/">
+          🧾 Billing
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/customers/">
+          👤 Customers
+        </a>
+      </li>
+
+    </ul>
+
+    <!-- Right side — New Bill + User + Logout -->
+    <ul class="navbar-nav align-items-center gap-2">
+
+      <!-- New Bill Button -->
+      <li class="nav-item">
+        <a href="/billing/create/"
+           class="btn btn-success btn-sm fw-semibold px-3">
+          + New Bill
+        </a>
+      </li>
+
+      <!-- Divider -->
+      <li class="nav-item text-secondary d-none d-lg-block">|</li>
+
+      <!-- Logged in user ka naam -->
+      <li class="nav-item">
+        <span class="nav-link text-warning fw-semibold">
+          👤 {{ request.user.username }}
+        </span>
+      </li>
+
+      <!-- Logout -->
+      <li class="nav-item">
+        <form method="post" action="/logout/" class="m-0">
+          {% csrf_token %}
+          <button type="submit"
+                  class="btn btn-outline-light btn-sm">
+            🚪 Logout
+          </button>
+        </form>
+      </li>
+
+    </ul>
+  </div>
+</nav>
+
+<!-- Flash Messages -->
+<div class="container mt-3">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+           role="alert">
+        {{ message }}
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<!-- Main Content -->
+<div class="container mt-2">
+  {% block content %}{% endblock %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
